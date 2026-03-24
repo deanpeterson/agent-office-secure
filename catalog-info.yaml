@@ -1,0 +1,28 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: agent-office-secure 
+  description: Secure Supply Chain Example for Quarkus Java example with advanced continuous integration pipeline covering building, CVE scanning, security scanning, signatures, attestations, SLSA provenance and SBOM along with Gitops-based continuous deployment.   
+  links:
+    - url: https://www.redhat.com/en/solutions/trusted-software-supply-chain
+      title: Trusted Secure Supply Chain 
+      icon: dashboard
+      type: admin-dashboard
+    - url: "https://devspaces.apps.salamander.aimlworkbench.com/#https://github.com/deanpeterson/agent-office-secure"
+      title: "Open in Dev Spaces"
+      icon: catalog
+      type: devspaces
+  annotations:
+    # ArgoCD apps from this template used tssc-gitops as the grouping
+    argocd/app-selector: tssc/gitops=agent-office-secure
+    backstage.io/kubernetes-id: agent-office-secure 
+    backstage.io/kubernetes-namespace: default-tenant
+    backstage.io/kubernetes-label-selector: pipelinesascode.tekton.dev/repository=agent-office-secure
+    backstage.io/techdocs-ref: dir:. 
+    janus-idp.io/tekton: agent-office-secure
+    quay.io/repository-slug: rhdh-test/agent-office-secure
+  tags: ["java", "quarkus", "sscs", "sbom", "acs"] 
+spec:
+  type: service
+  owner: user:guest 
+  lifecycle: experimental
